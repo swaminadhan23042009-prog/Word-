@@ -15,4 +15,4 @@ android {
     }
 }
 
-// Android APK build workflow validation trigger.
+// Android APK workflow validation trigger v2.
