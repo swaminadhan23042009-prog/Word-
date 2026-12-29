@@ -15,6 +15,7 @@ class MainActivity : Activity() {
     private var pendingName: String? = null
     private var pendingMime: String? = null
     private var pendingBase64: String? = null
+    private var pageReady = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,6 +26,7 @@ class MainActivity : Activity() {
         web.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
+                pageReady = true
                 deliverPendingFile()
             }
         }
@@ -70,6 +72,7 @@ class MainActivity : Activity() {
     }
 
     private fun deliverPendingFile() {
+        if (!pageReady) return
         val name = pendingName ?: return
         val mime = pendingMime ?: return
         val data = pendingBase64 ?: return
